@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Publisher Pro — Desktop Video Publishing &amp; Analytics Studio</title>
+  <meta name="description" content="Social Publisher Pro is a Windows desktop application for content creators to schedule and publish videos to YouTube, manage custom thumbnails, and view channel analytics." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #19243d;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --coral: #fb7185;
+      --accent-grad: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 55%, #f43f5e 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    nav a { color: var(--muted); font-weight: 500; }
+    nav a:hover, nav a.active { color: var(--text); text-decoration: none; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 28px; }
+      .hero-logo { margin: 0 auto; }
+      .cta-row { justify-content: center; }
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 60%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin-bottom: 24px;
+    }
+    .hero-logo {
+      width: 148px;
+      height: 148px;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent-grad);
+      color: #ffffff;
+      border: none;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .compliance-box {
+      background: var(--surface);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .compliance-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .scope-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .scope-list li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+    .scope-list code {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+    .arabic-card {
+      direction: rtl;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 36px;
+    }
+    .arabic-card p { color: var(--muted); margin-bottom: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="logo-120.png" alt="Social Publisher Pro Logo" />
+        <span>Social Publisher Pro</span>
+      </a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="#arabic">العربية</a>
+        <a href="mailto:rima.jomaa.al.bushri@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Windows Desktop Application • Official Home Page</span>
+        <h1>Social Publisher Pro</h1>
+        <p class="subtitle">
+          A desktop content management and publishing workspace for Windows that helps content creators
+          organize, schedule, and upload videos to their authorized YouTube channels, manage thumbnails,
+          and monitor channel performance and analytics directly from their local computer.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+          <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <img class="hero-logo" src="logo.png" alt="Social Publisher Pro Application Icon" />
+    </section>
+
+    <section>
+      <h2>Core Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Scheduled Video Uploads</h3>
+          <p>Queue and schedule video files with titles, descriptions, tags, privacy settings, and custom thumbnails to your own YouTube channels.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Channel Management</h3>
+          <p>View your connected YouTube channels, subscriber counts, video counts, and upload statuses inside one organized desktop interface.</p>
+        </div>
+        <div class="card">
+          <h3>Analytics &amp; Revenue Insights</h3>
+          <p>Inspect read-only YouTube Analytics reports, watch-time metrics, and estimated revenue for your authorized channels in the local dashboard.</p>
+        </div>
+        <div class="card">
+          <h3>Local-First Security</h3>
+          <p>All OAuth tokens and channel caches are encrypted and stored strictly on your local Windows device. No external developer servers store your Google credentials.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="compliance-box">
+      <h2>How Social Publisher Pro Uses Google &amp; YouTube API Data</h2>
+      <p>
+        Social Publisher Pro connects to Google APIs using standard OAuth 2.0 authorization initiated directly by the user.
+        We request only the specific YouTube permissions required to deliver user-requested publishing and analytics features:
+      </p>
+      <ul class="scope-list">
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.upload</code>
+          Uploads user-selected video files, metadata, scheduled publish times, and custom thumbnails to the user's authorized YouTube channel.
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.readonly</code>
+          Retrieves the user's YouTube channel profile (title, avatar, subscriber and video counts) and read-only video metadata to display channel cards and verify upload status.
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/yt-analytics.readonly</code>
+          Displays read-only YouTube Analytics metrics (views, watch time, audience engagement) in the user's desktop dashboard.
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/yt-analytics-monetary.readonly</code>
+          Displays read-only estimated revenue and monetization reports for the user's own monetized YouTube channels.
+        </li>
+      </ul>
+      <p>
+        <strong>Google API Services Limited Use Compliance:</strong> Social Publisher Pro's use and transfer to any other app
+        of information received from Google APIs adheres strictly to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+      <p>
+        Review our complete <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Service</a>,
+        the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a>,
+        and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        You may revoke access at any time from your
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Security Settings</a>.
+      </p>
+    </section>
+
+    <section id="arabic" class="arabic-card">
+      <h2>نبذة عن برنامج سوشيال ناشر برو (Social Publisher Pro)</h2>
+      <p>
+        <strong>Social Publisher Pro</strong> هو تطبيق سطح مكتب لنظام ويندوز مخصّص لصنّاع المحتوى ومديري القنوات
+        لتنظيم وجدولة ورفع الفيديوهات والصور المصغّرة إلى قنوات يوتيوب المملوكة والمفوّضة من قِبل المستخدم،
+        ومتابعة إحصاءات القنوات وتحليلات الأداء والأرباح التقديرية بشكل آمن ومحلي من جهاز المستخدم.
+      </p>
+      <p>
+        يتم تخزين رموز الوصول (OAuth Tokens) بشكل مشفّر محلياً على جهاز المستخدم فقط ولا يتم إرسالها أو بيعها أو مشاركتها
+        مع أي خوادم خارجية مملوكة للمطوّر. يمكنك الاطلاع على
+        <a href="privacy.html#arabic-privacy">سياسة الخصوصية باللغة العربية</a>
+        أو <a href="terms.html#arabic-terms">شروط الاستخدام</a> في أي وقت.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Social Publisher Pro — Developer: Jomaa Albshry &amp; Rima Jomaa Al Bushri</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:rima.jomaa.al.bushri@gmail.com">rima.jomaa.al.bushri@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
